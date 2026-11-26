@@ -1,0 +1,41 @@
+{
+  "name": "uia-snapshot-mcp",
+  "version": "0.3.0",
+  "description": "Model Context Protocol server that lets an LLM drive native Windows windows through UI Automation",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "windows",
+    "uia",
+    "ui-automation",
+    "accessibility",
+    "computer-use"
+  ],
+  "homepage": "https://github.com/dnzarc/uia-snapshot",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dnzarc/uia-snapshot.git"
+  },
+  "bugs": {
+    "url": "https://github.com/dnzarc/uia-snapshot/issues"
+  },
+  "license": "MIT",
+  "os": [
+    "win32"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "bin": {
+    "uia-snapshot-mcp": "bin/cli.js"
+  },
+  "files": [
+    "bin/cli.js",
+    "vendor/uia-snapshot-mcp.exe",
+    "README.md"
+  ],
+  "scripts": {
+    "bundle": "node scripts/bundle.js",
+    "prepublishOnly": "node scripts/bundle.js"
+  }
+}

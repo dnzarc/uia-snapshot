@@ -80,6 +80,8 @@ window through six tools: `list_windows`, `snapshot_window`, `click`,
 
 ```powershell
 cargo install --path crates/uia-snapshot-mcp
+# or, without Rust:
+npx -y uia-snapshot-mcp
 ```
 
 Register it with a host that launches stdio servers:

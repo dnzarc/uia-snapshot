@@ -1,0 +1,35 @@
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+
+      - run: cargo build --release -p uia-snapshot-mcp
+
+      - name: Bundle npm package
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force npm/vendor | Out-Null
+          Copy-Item target/release/uia-snapshot-mcp.exe npm/vendor/
+          Push-Location npm
+          npm pack
+          Pop-Location
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            target/release/uia-snapshot-mcp.exe
+            npm/uia-snapshot-mcp-*.tgz
+          generate_release_notes: true
