@@ -71,6 +71,31 @@ Real output for Notepad on Windows 11:
 Forty lines instead of four thousand, and every actionable node says what it
 supports.
 
+## MCP server
+
+`uia-snapshot-mcp` exposes this crate as a [Model Context Protocol](https://modelcontextprotocol.io)
+server, so an LLM host (Claude Desktop, Cursor, VS Code, OpenCode) can drive a
+window through six tools: `list_windows`, `snapshot_window`, `click`,
+`set_value`, `toggle`, `focus`.
+
+```powershell
+cargo install --path crates/uia-snapshot-mcp
+```
+
+Register it with a host that launches stdio servers:
+
+```json
+{
+  "mcpServers": {
+    "uia-snapshot": { "command": "uia-snapshot-mcp" }
+  }
+}
+```
+
+It answers both the stateless `2026-07-28` revision (per-request `_meta`,
+`server/discover`, `resultType`) and the older `initialize` handshake, so hosts
+that have not migrated yet keep working.
+
 ## Library
 
 ```rust
@@ -135,7 +160,7 @@ subtree boundary, so a snapshot can overshoot slightly.
 - [ ] Mouse fallback at the rect center for stubborn controls
 - [ ] `napi-rs` bindings (`@uia-snapshot/node`)
 - [ ] `pyo3` bindings (`uia-snapshot` on PyPI)
-- [ ] `uia-snapshot-mcp`, a thin MCP server over this crate
+- [x] `uia-snapshot-mcp`, a thin MCP server over this crate
 - [ ] Property caching
 
 ## Contributing

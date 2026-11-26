@@ -149,13 +149,23 @@ impl Snapshot {
     /// ```
     pub fn render(&self) -> String {
         let mut out = String::with_capacity(64 + self.nodes.len() * 72);
+        // Title bars are empty on shell windows such as the taskbar; the root
+        // element name is the better label there.
+        let title = if self.window.title.is_empty() {
+            self.nodes
+                .first()
+                .map(|node| node.name.as_str())
+                .unwrap_or("")
+        } else {
+            self.window.title.as_str()
+        };
         out.push_str(&format!(
             "# {} {:?} (hwnd={}, pid={}, class={})\n",
             self.nodes
                 .first()
                 .map(|n| n.role.as_str())
                 .unwrap_or("Window"),
-            self.window.title,
+            title,
             self.window.hwnd,
             self.window.pid,
             self.window.class

@@ -257,6 +257,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "uia-snapshot-mcp"
+version = "0.1.0"
+dependencies = [
+ "serde_json",
+ "uia-snapshot",
+]
+
+[[package]]
 name = "unicode-ident"
 version = "1.0.27"
 source = "registry+https://github.com/rust-lang/crates.io-index"

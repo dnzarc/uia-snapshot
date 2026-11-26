@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["crates/uia-snapshot", "crates/uia-snapshot-cli"]
+members = ["crates/uia-snapshot", "crates/uia-snapshot-cli", "crates/uia-snapshot-mcp"]
 
 [workspace.package]
 version = "0.1.0"
