@@ -1,0 +1,20 @@
+[package]
+name = "uia-snapshot"
+description = "Token-efficient, LLM-friendly snapshots of the Windows UI Automation tree"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+keywords = ["uia", "accessibility", "automation", "agent", "llm"]
+categories = ["api-bindings", "gui"]
+
+[dependencies]
+serde = { workspace = true }
+thiserror = { workspace = true }
+
+[target.'cfg(windows)'.dependencies]
+windows = { workspace = true }
+
+[dev-dependencies]
+serde_json = { workspace = true }

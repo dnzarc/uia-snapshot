@@ -1,0 +1,17 @@
+[package]
+name = "uia-snapshot-cli"
+description = "Command line front end for uia-snapshot"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+name = "uia-snap"
+path = "src/main.rs"
+
+[dependencies]
+uia-snapshot = { workspace = true }
+clap = { workspace = true }
+serde_json = { workspace = true }

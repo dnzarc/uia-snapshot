@@ -1,0 +1,19 @@
+/target
+**/*.rs.bk
+*.pdb
+
+# node
+node_modules/
+*.node
+npm/*.tgz
+
+# python
+__pycache__/
+.venv/
+*.pyd
+*.so
+
+# editors
+.vscode/
+.idea/
+*.swp
