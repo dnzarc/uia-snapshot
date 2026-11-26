@@ -1,5 +1,5 @@
 {
-  "name": "@dnzarc/uia-snapshot-mcp",
+  "name": "uia-snapshot-mcp",
   "publishConfig": {
     "access": "public"
   },
