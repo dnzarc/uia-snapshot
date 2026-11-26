@@ -31,5 +31,5 @@ jobs:
         with:
           files: |
             target/release/uia-snapshot-mcp.exe
-            npm/uia-snapshot-mcp-*.tgz
+            npm/*.tgz
           generate_release_notes: true
