@@ -9,7 +9,10 @@ mod tools;
 
 fn main() {
     let arguments: Vec<String> = std::env::args().skip(1).collect();
-    if arguments.iter().any(|arg| arg == "--version" || arg == "-V") {
+    if arguments
+        .iter()
+        .any(|arg| arg == "--version" || arg == "-V")
+    {
         println!("uia-snapshot-mcp {}", env!("CARGO_PKG_VERSION"));
         return;
     }
