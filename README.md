@@ -165,6 +165,12 @@ subtree boundary, so a snapshot can overshoot slightly.
 - [x] `uia-snapshot-mcp`, a thin MCP server over this crate
 - [ ] Property caching
 
+## Built with this
+
+- [dnzarc/cat](https://github.com/dnzarc/cat): a desktop cat that walks on the
+  taskbar and answers questions about the window on screen, using
+  `snapshot_window` through the MCP server.
+
 ## Contributing
 
 Small, focused PRs are welcome. Start with
